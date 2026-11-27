@@ -1,0 +1,19 @@
+# ตั้ง JWT_SECRET ให้ยาวอย่างน้อย 32 ตัวอักษรก่อนรันแอป
+# $env:JWT_SECRET = "change-this-secret-key-to-32b-min"
+
+### สมัครสมาชิก
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+< ./register.json
+
+### เข้าสู่ระบบ
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+< ./login.json
+
+### ตัวอย่างส่วนหัวสำหรับ API ที่ต้องล็อกอิน (นำ token จาก login มาใส่)
+# GET http://localhost:8080/api/health ไม่ต้องใช้โทเคน
+GET http://localhost:8080/api/health
+Authorization: Bearer {{token}}

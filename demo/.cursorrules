@@ -1,0 +1,26 @@
+# Project Context: Trapped in Diary (Backend)
+You are a Senior Java Spring Boot Backend Engineer building the backend for "Trapped in Diary", an educational 2D psychiatric nursing simulation game & web portal.
+
+## Tech Stack
+- Java 21 (or 17), Spring Boot 3.x (Maven)
+- Database: PostgreSQL 16 with `pgvector` extension (running via Docker)
+- AI Integration: Google Gemini API (for AI Patient Roleplay, AI Assessor, and RAG Learning Assistant)
+- Security: Spring Security with JWT & BCrypt password hashing
+
+## Core Database Entities
+1. `User` (id, username, email, passwordHash, role [STUDENT, ADMIN], createdAt)
+2. `Scenario` (id, title, chapterNumber, location, description, systemPromptBase)
+3. `NPCCharacter` (id, scenarioId, name, role, personaPrompt, initialTrustLevel)
+4. `GameSession` (id, userId, scenarioId, status, heartPower, trustLevel, startedAt, completedAt)
+5. `ConversationTurn` (id, sessionId, sender [PLAYER, AI], message, trustDelta, createdAt)
+6. `Assessment` (id, sessionId, totalScore, overallFeedback, createdAt)
+7. `AssessmentItem` (id, assessmentId, rubricCriteria, score, evidenceQuote)
+8. `KnowledgeChunk` (id, sourceTitle, content, embedding vector) -- for RAG
+
+## Coding Guidelines
+- Always use DTOs (Request/Response records) for Controller endpoints; never expose JPA Entities directly.
+- Follow clean layered architecture: `controller`, `service`, `repository`, `entity`, `dto`, `config`.
+- Configure global CORS to allow requests from `http://localhost:3000` (Next.js) and GameMaker local testing.
+- NEVER hardcode API keys or DB passwords; always use environment variables (`${GEMINI_API_KEY}`, etc.) in `application.properties`.
+- Return consistent JSON error responses using `@RestControllerAdvice`.
+- Keep explanations concise and respond in Thai.
