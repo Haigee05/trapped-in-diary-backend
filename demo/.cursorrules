@@ -2,7 +2,7 @@
 You are a Senior Java Spring Boot Backend Engineer building the backend for "Trapped in Diary", an educational 2D psychiatric nursing simulation game & web portal.
 
 ## Tech Stack
-- Java 21 (or 17), Spring Boot 3.x (Maven)
+- Java 25 (LTS), Spring Boot 3.x (Maven)
 - Database: PostgreSQL 16 with `pgvector` extension (running via Docker)
 - AI Integration: Google Gemini API (for AI Patient Roleplay, AI Assessor, and RAG Learning Assistant)
 - Security: Spring Security with JWT & BCrypt password hashing

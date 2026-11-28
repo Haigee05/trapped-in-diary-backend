@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import com.example.demo.dto.LoginRequest;
 import com.example.demo.dto.LoginResponse;
+import com.example.demo.dto.UserProfileResponse;
 import com.example.demo.dto.RegisterRequest;
 import com.example.demo.dto.RegisterResponse;
 import com.example.demo.entity.User;
@@ -74,6 +75,28 @@ public class AuthService {
 				jwtService.getExpirationSeconds(),
 				user.getUsername(),
 				user.getRole());
+	}
+
+	public UserProfileResponse getProfile(String username) {
+		return toProfile(userRepository.findByUsername(username)
+				.orElseThrow(() -> new UnauthorizedException("ไม่พบผู้ใช้")));
+	}
+
+	public UserProfileResponse updateConsent(String username, boolean consentGiven) {
+		User user = userRepository.findByUsername(username)
+				.orElseThrow(() -> new UnauthorizedException("ไม่พบผู้ใช้"));
+		user.setConsentGiven(consentGiven);
+		return toProfile(userRepository.save(user));
+	}
+
+	private UserProfileResponse toProfile(User user) {
+		return new UserProfileResponse(
+				user.getId(),
+				user.getUsername(),
+				user.getEmail(),
+				user.getRole(),
+				user.getCreatedAt(),
+				user.isConsentGiven());
 	}
 
 }

@@ -39,6 +39,9 @@ public class User {
 	@Column(nullable = false)
 	private UserRole role;
 
+	@Column(nullable = false, columnDefinition = "boolean not null default false")
+	private boolean consentGiven;
+
 	@Column(nullable = false, updatable = false)
 	private Instant createdAt;
 
